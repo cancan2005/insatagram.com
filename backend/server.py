@@ -10,7 +10,7 @@ import logging
 import bcrypt
 import jwt
 from datetime import datetime, timezone, timedelta
-from typing import List, Optional, Literal
+from typing import Any, List, Optional, Literal
 
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, Request, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
@@ -237,12 +237,12 @@ class SliderInput(BaseModel):
 
 # ------------------ Routes: Public ------------------
 @api_router.get("/")
-async def root():
+async def root() -> dict[str, str]:
     return {"message": "Riva Bulvar Aspava API", "status": "ok"}
 
 
 @api_router.get("/settings")
-async def get_settings():
+async def get_settings() -> dict[str, Any]:
     doc = await db.settings.find_one({"id": "main"}, {"_id": 0})
     if not doc:
         s = Settings()
@@ -252,7 +252,7 @@ async def get_settings():
 
 
 @api_router.put("/settings")
-async def update_settings(update: SettingsUpdate, admin=Depends(require_admin)):
+async def update_settings(update: SettingsUpdate, admin: dict = Depends(require_admin)) -> dict[str, Any]:
     payload = {k: v for k, v in update.model_dump().items() if v is not None}
     await db.settings.update_one({"id": "main"}, {"$set": payload}, upsert=True)
     doc = await db.settings.find_one({"id": "main"}, {"_id": 0})
@@ -261,8 +261,8 @@ async def update_settings(update: SettingsUpdate, admin=Depends(require_admin)):
 
 # Menu
 @api_router.get("/menu")
-async def list_menu(category: Optional[str] = None, featured: Optional[bool] = None):
-    q = {"active": True}
+async def list_menu(category: Optional[str] = None, featured: Optional[bool] = None) -> list[dict[str, Any]]:
+    q: dict[str, Any] = {"active": True}
     if category:
         q["category"] = category
     if featured is not None:
@@ -272,20 +272,20 @@ async def list_menu(category: Optional[str] = None, featured: Optional[bool] = N
 
 
 @api_router.get("/menu/all")
-async def list_all_menu(admin=Depends(require_admin)):
+async def list_all_menu(admin: dict = Depends(require_admin)) -> list[dict[str, Any]]:
     items = await db.menu.find({}, {"_id": 0}).sort([("order", 1)]).to_list(1000)
     return items
 
 
 @api_router.post("/menu")
-async def create_menu(item: MenuItemInput, admin=Depends(require_admin)):
+async def create_menu(item: MenuItemInput, admin: dict = Depends(require_admin)) -> dict[str, Any]:
     obj = MenuItem(**item.model_dump())
     await db.menu.insert_one(obj.model_dump())
     return obj.model_dump()
 
 
 @api_router.put("/menu/{item_id}")
-async def update_menu(item_id: str, item: MenuItemInput, admin=Depends(require_admin)):
+async def update_menu(item_id: str, item: MenuItemInput, admin: dict = Depends(require_admin)) -> dict[str, Any]:
     res = await db.menu.update_one({"id": item_id}, {"$set": item.model_dump()})
     if res.matched_count == 0:
         raise HTTPException(404, "Ürün bulunamadı")
@@ -294,7 +294,7 @@ async def update_menu(item_id: str, item: MenuItemInput, admin=Depends(require_a
 
 
 @api_router.delete("/menu/{item_id}")
-async def delete_menu(item_id: str, admin=Depends(require_admin)):
+async def delete_menu(item_id: str, admin: dict = Depends(require_admin)) -> dict[str, bool]:
     res = await db.menu.delete_one({"id": item_id})
     if res.deleted_count == 0:
         raise HTTPException(404, "Ürün bulunamadı")
@@ -303,8 +303,8 @@ async def delete_menu(item_id: str, admin=Depends(require_admin)):
 
 # Gallery
 @api_router.get("/gallery")
-async def list_gallery(category: Optional[str] = None):
-    q = {}
+async def list_gallery(category: Optional[str] = None) -> list[dict[str, Any]]:
+    q: dict[str, Any] = {}
     if category:
         q["category"] = category
     items = await db.gallery.find(q, {"_id": 0}).sort([("order", 1), ("created_at", 1)]).to_list(500)
@@ -312,14 +312,14 @@ async def list_gallery(category: Optional[str] = None):
 
 
 @api_router.post("/gallery")
-async def create_gallery(item: GalleryImageInput, admin=Depends(require_admin)):
+async def create_gallery(item: GalleryImageInput, admin: dict = Depends(require_admin)) -> dict[str, Any]:
     obj = GalleryImage(**item.model_dump())
     await db.gallery.insert_one(obj.model_dump())
     return obj.model_dump()
 
 
 @api_router.delete("/gallery/{item_id}")
-async def delete_gallery(item_id: str, admin=Depends(require_admin)):
+async def delete_gallery(item_id: str, admin: dict = Depends(require_admin)) -> dict[str, bool]:
     res = await db.gallery.delete_one({"id": item_id})
     if res.deleted_count == 0:
         raise HTTPException(404, "Görsel bulunamadı")
@@ -328,20 +328,20 @@ async def delete_gallery(item_id: str, admin=Depends(require_admin)):
 
 # Reservations
 @api_router.post("/reservations")
-async def create_reservation(data: ReservationInput):
+async def create_reservation(data: ReservationInput) -> dict[str, Any]:
     obj = Reservation(**data.model_dump())
     await db.reservations.insert_one(obj.model_dump())
     return obj.model_dump()
 
 
 @api_router.get("/reservations")
-async def list_reservations(admin=Depends(require_admin)):
+async def list_reservations(admin: dict = Depends(require_admin)) -> list[dict[str, Any]]:
     items = await db.reservations.find({}, {"_id": 0}).sort([("created_at", -1)]).to_list(1000)
     return items
 
 
 @api_router.patch("/reservations/{res_id}")
-async def update_reservation(res_id: str, upd: ReservationStatusUpdate, admin=Depends(require_admin)):
+async def update_reservation(res_id: str, upd: ReservationStatusUpdate, admin: dict = Depends(require_admin)) -> dict[str, Any]:
     res = await db.reservations.update_one({"id": res_id}, {"$set": {"status": upd.status}})
     if res.matched_count == 0:
         raise HTTPException(404, "Rezervasyon bulunamadı")
@@ -350,7 +350,7 @@ async def update_reservation(res_id: str, upd: ReservationStatusUpdate, admin=De
 
 
 @api_router.delete("/reservations/{res_id}")
-async def delete_reservation(res_id: str, admin=Depends(require_admin)):
+async def delete_reservation(res_id: str, admin: dict = Depends(require_admin)) -> dict[str, bool]:
     res = await db.reservations.delete_one({"id": res_id})
     if res.deleted_count == 0:
         raise HTTPException(404, "Rezervasyon bulunamadı")
@@ -359,26 +359,26 @@ async def delete_reservation(res_id: str, admin=Depends(require_admin)):
 
 # Reviews
 @api_router.get("/reviews")
-async def list_reviews():
+async def list_reviews() -> list[dict[str, Any]]:
     items = await db.reviews.find({"approved": True}, {"_id": 0}).sort([("created_at", -1)]).to_list(200)
     return items
 
 
 @api_router.get("/reviews/all")
-async def list_all_reviews(admin=Depends(require_admin)):
+async def list_all_reviews(admin: dict = Depends(require_admin)) -> list[dict[str, Any]]:
     items = await db.reviews.find({}, {"_id": 0}).sort([("created_at", -1)]).to_list(1000)
     return items
 
 
 @api_router.post("/reviews")
-async def create_review(data: ReviewInput):
+async def create_review(data: ReviewInput) -> dict[str, Any]:
     obj = Review(**data.model_dump())
     await db.reviews.insert_one(obj.model_dump())
     return obj.model_dump()
 
 
 @api_router.patch("/reviews/{rev_id}")
-async def approve_review(rev_id: str, upd: ReviewApproval, admin=Depends(require_admin)):
+async def approve_review(rev_id: str, upd: ReviewApproval, admin: dict = Depends(require_admin)) -> dict[str, Any]:
     res = await db.reviews.update_one({"id": rev_id}, {"$set": {"approved": upd.approved}})
     if res.matched_count == 0:
         raise HTTPException(404, "Yorum bulunamadı")
@@ -387,7 +387,7 @@ async def approve_review(rev_id: str, upd: ReviewApproval, admin=Depends(require
 
 
 @api_router.delete("/reviews/{rev_id}")
-async def delete_review(rev_id: str, admin=Depends(require_admin)):
+async def delete_review(rev_id: str, admin: dict = Depends(require_admin)) -> dict[str, bool]:
     res = await db.reviews.delete_one({"id": rev_id})
     if res.deleted_count == 0:
         raise HTTPException(404, "Yorum bulunamadı")
@@ -396,20 +396,20 @@ async def delete_review(rev_id: str, admin=Depends(require_admin)):
 
 # Slider
 @api_router.get("/sliders")
-async def list_sliders():
+async def list_sliders() -> list[dict[str, Any]]:
     items = await db.sliders.find({}, {"_id": 0}).sort([("order", 1)]).to_list(50)
     return items
 
 
 @api_router.post("/sliders")
-async def create_slider(item: SliderInput, admin=Depends(require_admin)):
+async def create_slider(item: SliderInput, admin: dict = Depends(require_admin)) -> dict[str, Any]:
     obj = Slider(**item.model_dump())
     await db.sliders.insert_one(obj.model_dump())
     return obj.model_dump()
 
 
 @api_router.delete("/sliders/{sid}")
-async def delete_slider(sid: str, admin=Depends(require_admin)):
+async def delete_slider(sid: str, admin: dict = Depends(require_admin)) -> dict[str, bool]:
     res = await db.sliders.delete_one({"id": sid})
     if res.deleted_count == 0:
         raise HTTPException(404, "Slider bulunamadı")
@@ -418,7 +418,7 @@ async def delete_slider(sid: str, admin=Depends(require_admin)):
 
 # Auth
 @api_router.post("/auth/login", response_model=TokenOut)
-async def login(data: LoginInput):
+async def login(data: LoginInput) -> dict[str, Any]:
     email = data.email.lower()
     user = await db.users.find_one({"email": email})
     if not user or not verify_password(data.password, user["password_hash"]):
@@ -428,13 +428,13 @@ async def login(data: LoginInput):
 
 
 @api_router.get("/auth/me")
-async def me(admin=Depends(require_admin)):
+async def me(admin: dict = Depends(require_admin)) -> dict[str, Any]:
     return admin
 
 
 # Admin stats
 @api_router.get("/admin/stats")
-async def admin_stats(admin=Depends(require_admin)):
+async def admin_stats(admin: dict = Depends(require_admin)) -> dict[str, int]:
     res_pending = await db.reservations.count_documents({"status": "pending"})
     res_total = await db.reservations.count_documents({})
     rev_pending = await db.reviews.count_documents({"approved": False})
@@ -494,7 +494,7 @@ SEED_REVIEWS = [
 ]
 
 
-async def seed_admin():
+async def seed_admin() -> None:
     existing = await db.users.find_one({"email": ADMIN_EMAIL})
     if not existing:
         await db.users.insert_one({
@@ -512,7 +512,7 @@ async def seed_admin():
             logger.info("Admin password updated for %s", ADMIN_EMAIL)
 
 
-async def seed_initial_data():
+async def seed_initial_data() -> None:
     if await db.menu.count_documents({}) == 0:
         for it in SEED_MENU:
             obj = MenuItem(**it)
@@ -533,7 +533,7 @@ async def seed_initial_data():
 
 
 @app.on_event("startup")
-async def on_startup():
+async def on_startup() -> None:
     await db.users.create_index("email", unique=True)
     await db.menu.create_index("category")
     await db.reservations.create_index("created_at")
@@ -542,7 +542,7 @@ async def on_startup():
 
 
 @app.on_event("shutdown")
-async def on_shutdown():
+async def on_shutdown() -> None:
     client.close()
 
 
