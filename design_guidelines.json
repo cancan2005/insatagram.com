@@ -1,0 +1,105 @@
+{
+  "theme": "Dark",
+  "archetype": "Archetype 5 (Luxury)",
+  "color_palette": {
+    "background_primary": "#050505",
+    "background_secondary": "#0A0A0A",
+    "background_accent": "#0a3d2e",
+    "text_primary": "#fdfbf7",
+    "text_secondary": "#a1a1aa",
+    "accent_primary": "#c9a961",
+    "accent_secondary": "#d4b577",
+    "border_color": "rgba(201, 169, 97, 0.2)"
+  },
+  "typography": {
+    "font_family_headings": "Cormorant Garamond",
+    "font_family_body": "Manrope",
+    "heading_strategy": "High contrast, classic serif for elegance. Display sizes (text-5xl to 6xl) for hero, tight letter spacing.",
+    "body_strategy": "Clean, highly legible sans-serif. Loose line height (leading-relaxed) for readability."
+  },
+  "layout_spacing": {
+    "philosophy": "Generous spacing. Asymmetric grid layouts (bento-style).",
+    "container_padding": "p-8 md:p-16 lg:p-24",
+    "grid_strategy": "Bento Grid Mode A for image gallery and feature sections. Wide gaps (gap-8, gap-12)."
+  },
+  "ui_components": {
+    "buttons": "Flat, sharp edges or very slight rounding (rounded-sm). Dark green or black bg with gold border for secondary, gold bg with black text for primary CTA. Hover: slight lift, gold glow.",
+    "cards": "Cardless or flat surface with 1px border (border-[#c9a961]/20). No heavy shadows. Grain overlay if possible.",
+    "navigation": "Crystal glassmorphism (backdrop-blur-xl bg-black/60) with 1px border-b border-white/10. Sticky.",
+    "whatsapp_button": "Sticky bottom right. Elegant gold pill (bg-[#c9a961] text-black), rounded-full, subtle shadow-lg."
+  },
+  "motion_interactions": {
+    "entrance": "Staggered fade-up for menu items and bento grid elements using Framer Motion.",
+    "hover": "Image slow scale (scale-105) on menu/gallery cards. Text color shifts to gold on hover.",
+    "scroll": "Parallax on hero image and large background images (using Framer Motion or React Spring)."
+  },
+  "pages_and_structure": {
+    "home": {
+      "hero": "Fullscreen background image with black/50 overlay. Large serif tagline, gold thin line divider.",
+      "featured_menu": "Carousel/slider of signature dishes.",
+      "about": "Asymmetrical text + image layout highlighting the Michelin-grade quality and traditional Aspava roots."
+    },
+    "menu": "Magazine-like layout. Categories listed with high-quality photos. Items have clear description and price.",
+    "gallery": "Lightbox integrated grid. Masonry or Bento-style.",
+    "reservation": "Shadcn-based form heavily styled to match luxury theme. Datepicker, dropdowns.",
+    "contact": "Google Maps embed (grayscale/dark theme filter if possible), clean typography for address.",
+    "admin": "Dashboard using Archetype 4 (Swiss/High-Contrast) but keeping the dark theme. Dense, functional."
+  },
+  "accessibility": {
+    "contrast": "Ensure gold text on black has at least 4.5:1 contrast. Use cream (#fdfbf7) for primary reading text.",
+    "testing": "All interactive elements MUST have data-testid attributes."
+  },
+  "media_urls": {
+    "hero_background": {
+      "url": "https://images.pexels.com/photos/16046683/pexels-photo-16046683.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "A beautifully designed dark restaurant interior with chandeliers and modern furniture, perfect for upscale dining.",
+      "category": "hero"
+    },
+    "featured_food_1": {
+      "url": "https://images.unsplash.com/photo-1532636875304-0c89119d9b4d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxrZWJhYiUyMHBsYXRlJTIwZ291cm1ldHxlbnwwfHx8fDE3ODA0MzI3MTV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "roasted meat dish",
+      "category": "menu"
+    },
+    "featured_food_2": {
+      "url": "https://images.pexels.com/photos/32986491/pexels-photo-32986491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Appetizing platter with grilled kebabs, pita, salad",
+      "category": "menu"
+    },
+    "dessert": {
+      "url": "https://images.pexels.com/photos/36669809/pexels-photo-36669809.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Delicious Turkish baklava with a pistachio topping",
+      "category": "menu"
+    },
+    "grill_ambience": {
+      "url": "https://images.pexels.com/photos/1309071/pexels-photo-1309071.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Close-up of glowing charcoal briquettes in a barbecue",
+      "category": "about"
+    },
+    "interior_detail": {
+      "url": "https://images.unsplash.com/photo-1709548145082-04d0cde481d4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDR8MHwxfHNlYXJjaHwxfHxwcmVtaXVtJTIwcmVzdGF1cmFudCUyMGludGVyaW9yJTIwZGFya3xlbnwwfHx8fDE3ODA0MzI3MTV8MA&ixlib=rb-4.1.0&q=85",
+      "description": "dimly lit restaurant with tables and chairs",
+      "category": "gallery"
+    },
+    "traditional_food": {
+       "url": "https://images.unsplash.com/photo-1580069491658-8220b0e8722d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwxfHx0dXJraXNoJTIwZm9vZCUyMGNsb3NlJTIwdXB8ZW58MHx8fHwxNzgwNDMyNzE1fDA&ixlib=rb-4.1.0&q=85",
+       "description": "brown wooden round tray with foods",
+       "category": "gallery"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Strictly apply Archetype 5 (Luxury) with a dark theme.",
+    "Do not use generic e-commerce cards. Instead, present the menu with editorial, magazine-like layouts.",
+    "Include a fixed top navigation that turns into crystal glassmorphism upon scrolling.",
+    "Incorporate a persistent golden WhatsApp FAB on mobile and desktop.",
+    "Create the separate '/admin' dashboard reusing the brand's dark mode, but prioritizing dense grids (Archetype 4 style) for usability.",
+    "Implement language toggling (TR/EN) functionality.",
+    "All form fields (reservations, reviews) must use properly styled Shadcn UI components.",
+    "Add 'data-testid' attributes to all interactive elements for testing."
+  ],
+  "dependencies": {
+    "motion": "framer-motion",
+    "icons": "lucide-react",
+    "carousel": "embla-carousel-react",
+    "forms": "react-hook-form"
+  }
+}
