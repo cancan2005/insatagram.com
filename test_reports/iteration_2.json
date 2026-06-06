@@ -1,0 +1,52 @@
+{
+  "summary": "Iteration 2 — full QA (both). Backend pytest 33/33 PASS. Frontend public pages mostly green BUT /yorumlar (Reviews) is BROKEN: page renders completely blank (body length 0) due to a useEffect that returns a Promise, throwing repeated 'destroy is not a function' page errors. Admin login, dashboard, all 6 tabs, stats-grid and menu add modal work. Several data-testid names in spec do not match actual code but the elements exist under different names.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/menu, POST /api/gallery, POST /api/reservations, POST /api/reviews, POST /api/sliders", "issue": "Return 200 for creation; REST convention is 201 Created. Functionally fine."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Reviews page (/yorumlar)", "issue": "Page renders blank. console error: 'must not return anything besides a function' from useEffect; pageerror 'destroy is not a function' x4. Root cause in /app/frontend/src/pages/Reviews.jsx line 14: `useEffect(load, [])` passes a function that returns a Promise (load = () => api.get(...).then(...)). React tries to call the returned Promise as a cleanup function. Fix: wrap as `useEffect(() => { load(); }, []);`.", "selector": "[data-testid=\"reviews-page\"]", "priority": "CRITICAL"},
+      {"component": "Home hero title (TR)", "issue": "Hero H1 in Turkish shows gibberish 'lkannnaskldmalsd' — likely leftover test data written to settings.hero_title_tr via admin in a prior session. EN translation 'Where Fire Meets Tradition' is correct. Restore proper TR title via PUT /api/settings or admin Ayarlar tab.", "selector": "h1", "priority": "HIGH"},
+      {"component": "AdminDashboard logout", "issue": "Clicking [data-testid=\"admin-logout\"] does not redirect; URL remains /admin/dashboard after click. Token may be cleared but no navigation to /admin.", "selector": "[data-testid=\"admin-logout\"]", "priority": "MEDIUM"},
+      {"component": "Reservation form invalid submit", "issue": "Empty-submit relies on HTML5 `required` validation; no [data-testid=\"reservation-error\"] is shown. Spec implies a custom error message. Acceptable but inconsistent with reviewer expectation.", "selector": "[data-testid=\"reservation-error\"]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home / All public pages", "issues": ["Hero TR title is corrupted text — destroys premium impression on TR (default) language."]}
+    ],
+    "spec_vs_code_mismatch": [
+      {"spec_testid": "featured-item-*", "actual_testid": "featured-{id}", "file": "/app/frontend/src/pages/Home.jsx:115"},
+      {"spec_testid": "home-review-*", "actual_testid": "review-{id}", "file": "/app/frontend/src/pages/Home.jsx:193"},
+      {"spec_testid": "admin-login-btn", "actual_testid": "admin-submit", "file": "/app/frontend/src/pages/AdminLogin.jsx:61"}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "CRITICAL: Fix Reviews.jsx — change `useEffect(load, []);` to `useEffect(() => { load(); }, []);` so the effect callback does not return a Promise. This blanks the entire /yorumlar page.",
+    "HIGH: Restore proper TR hero title in settings (currently 'lkannnaskldmalsd'). Use admin Ayarlar tab or PUT /api/settings with the original 'Where Fire Meets Tradition' TR equivalent (e.g. 'Ateşin Geleneğe Buluştuğu Yer').",
+    "MEDIUM: Make admin-logout navigate to /admin after clearing the token.",
+    "LOW: Align data-testids with the QA spec (`featured-item-*`, `home-review-*`, `admin-login-btn`) OR update spec docs.",
+    "LOW: Return HTTP 201 from POST creation endpoints to follow REST conventions."
+  ],
+  "critical_code_review_comments": [
+    "Reviews.jsx — useEffect anti-pattern blanks an entire route in production. Same pattern check recommended for all pages (only Reviews.jsx has it today).",
+    "Hero title gibberish persisted in DB shows admin settings can be saved without validation — consider min/max length and a 'reset to defaults' button.",
+    "JWT_SECRET is set in .env (good). No rate-limit on /api/auth/login or public POSTs — recommend lockout-after-5-fails per playbook.",
+    "Logout flow should always navigate user away from protected route; otherwise stale UI flashes.",
+    "Test spec and code drifted on three data-testids; add a contract test or use TS const map to keep them in sync."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (33/33)", "frontend": "~85% — 1 critical broken page (/yorumlar), 1 high data issue (gibberish title), 1 medium logout redirect; everything else works"},
+  "test_credentials": "admin@rivabulvaraspava.com / Admin123! — WORKS (verified login + wrong-password error)",
+  "seed_data_creation": "No new seed data created. Submitted one TEST reservation via UI happy path (status pending) and attempted one TEST review via UI but blocked by /yorumlar bug.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Backend file /app/backend/tests/backend_test.py (33 tests) is the regression suite — keep running it. Critical fix needed in /app/frontend/src/pages/Reviews.jsx line 14. Hero title in settings (settings collection in Mongo, field hero_title_tr) is gibberish and must be restored. Three data-testid names in the QA spec do not match code (see spec_vs_code_mismatch). All admin flows work with admin-submit/admin-error testids.",
+  "rca of the issue": "Reviews page blank — In /app/frontend/src/pages/Reviews.jsx the developer used `useEffect(load, [])` where `load = () => api.get('/reviews').then(setReviews).catch(...)`. The arrow returns a Promise. React expects useEffect's callback to return either undefined or a cleanup function. In React 18 StrictMode, when the page later unmounts/remounts, React tries to call the Promise as cleanup, raising 'destroy is not a function'. Because the throw happens during commit, the whole tree under that route is bailed out and the page paints blank (body length 0). Reproduction: open /yorumlar — observe blank screen and 4 'destroy is not a function' page errors. Fix: `useEffect(() => { load(); }, []);` so the callback returns undefined."
+}
