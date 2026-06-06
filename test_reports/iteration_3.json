@@ -1,0 +1,60 @@
+{
+  "summary": "Iteration 3 re-test PASS. All 3 regression fixes verified end-to-end. Backend pytest 33/33 PASS. Full frontend smoke (Home, Menu, Gallery, Reservation, About, Contact, Reviews, Admin) all green. No critical issues remaining.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/menu, /api/gallery, /api/reservations, /api/reviews, /api/sliders", "issue": "Returns 200 instead of REST-conventional 201 Created. Functionally fine; carried over from prior iteration."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "regression_validation": {
+    "reviews_page_fixed": {
+      "status": "PASS",
+      "evidence": "data-testid='reviews-page' renders, 5 pub-review-* cards visible, review-form interactive, submitting (rev-name + rev-rating-4 + rev-comment + rev-submit) shows review-success. Body length 978 (was 0 in iteration_2). Zero 'destroy is not a function' page errors. Fix in Reviews.jsx:14 (useEffect(() => { load(); }, [])) verified live."
+    },
+    "hero_title_fixed": {
+      "status": "PASS",
+      "evidence": "TR h1='Ateşin ve Geleneğin Buluştuğu Sofra', EN h1='Where Fire Meets Tradition'. hero-badge testid present. lang-toggle switches correctly."
+    },
+    "admin_logout_fixed": {
+      "status": "PASS",
+      "evidence": "After clicking [data-testid='admin-logout'] from /admin/dashboard: localStorage.rb_token CLEARED, URL navigated to /admin, [data-testid='admin-email'] login form visible again. doLogout in AdminDashboard.jsx:43 (logout() + navigate('/admin', {replace:true})) works."
+    }
+  },
+  "smoke_test_results": {
+    "home": "5 featured-* cards, hero-badge, lang-toggle, whatsapp-fab all visible",
+    "menu": "/menu — 7 menu-cat-* buttons, 15 menu-item-* cards; filter narrows to 2 items",
+    "gallery": "/galeri — 7 gallery-item-* cards, 3 gallery-filter-* buttons, lightbox + lightbox-close work",
+    "reservation": "/rezervasyon — reservation-form submits and shows reservation-success (testid present)",
+    "about": "/hakkimizda — 3 about-card-* cards present",
+    "contact": "/iletisim — google-map iframe present",
+    "admin": "Login (admin@rivabulvaraspava.com / Admin123!) → /admin/dashboard reached → logout works"
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "OPTIONAL/LOW: Switch POST creation endpoints to 201 Created for REST convention (not blocking).",
+    "OPTIONAL/LOW: Add server-side min/max length validation on settings.hero_title_tr/_en to prevent gibberish via admin Ayarlar tab (the iteration_2 incident).",
+    "OPTIONAL/LOW: Add rate-limit / lockout-after-5-fails on /api/auth/login (auth playbook recommendation)."
+  ],
+  "critical_code_review_comments": [
+    "Reviews.jsx useEffect anti-pattern fixed correctly — now returns undefined; no Promise leaked to React commit phase.",
+    "AdminDashboard.doLogout uses navigate with replace:true — good UX, prevents back-button into protected dashboard.",
+    "Other useEffect callbacks across pages were spot-checked and do not have the same anti-pattern.",
+    "JWT_SECRET in backend/.env, tokens stored in localStorage as rb_token — note: localStorage is XSS-readable; httpOnly cookies would be safer per playbook, but acceptable for an admin-only panel."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (33/33)", "frontend": "100% (all critical flows + smoke green)"},
+  "test_credentials": "admin@rivabulvaraspava.com / Admin123! — verified working",
+  "seed_data_creation": "Created 1 TEST review via UI (pending approval) and 1 TEST reservation via UI (pending). Backend pytest creates+deletes its own TEST_-prefixed rows.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "All 3 critical regressions from iteration_2 are now resolved and verified live. Backend regression suite /app/backend/tests/backend_test.py covers 33 tests across Health, Settings, Menu (public + admin CRUD), Gallery, Reservations, Reviews, Auth, Admin Stats, Sliders — keep running it. Correct testids per code: menu-cat-*, menu-item-*, gallery-item-*, gallery-filter-*, lightbox, lightbox-close, featured-{id}, pub-review-{id}, admin-submit (not admin-login-btn). Test seeded TEST data may accumulate — admin Yorumlar tab can clean it.",
+  "rca of the issue": "N/A — all three previously reported root causes (Reviews.jsx useEffect returning Promise, gibberish settings.hero_title_tr in Mongo, AdminDashboard logout missing navigate) are fixed and behavior validated end-to-end."
+}

@@ -11,7 +11,7 @@ const Reviews = () => {
   const [error, setError] = useState("");
 
   const load = () => api.get("/reviews").then((r) => setReviews(r.data)).catch(() => {});
-  useEffect(load, []);
+  useEffect(() => { load(); }, []);
 
   const submit = async (e) => {
     e.preventDefault();

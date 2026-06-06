@@ -40,7 +40,7 @@ const AdminDashboard = () => {
   if (!authChecked) return <div className="pt-40 text-center text-[var(--rb-muted)]">{t("common.loading")}</div>;
   if (!user) return <Navigate to="/admin" replace />;
 
-  const doLogout = () => { logout(); navigate("/admin"); };
+  const doLogout = () => { logout(); navigate("/admin", { replace: true }); };
 
   return (
     <div data-testid="admin-dashboard" className="pt-28 min-h-screen">
