@@ -195,6 +195,58 @@ class Settings(BaseModel):
     hero_subtitle_tr: str = "Ankara'nın kalbinde, kuşaktan kuşağa aktarılan Aspava ustalığı."
     hero_subtitle_en: str = "In the heart of Ankara, Aspava mastery passed down through generations."
 
+    # ----- Editable page content (Home) -----
+    home_hero_badge_tr: str = "ANKARA · 1998'DEN BERİ"
+    home_hero_badge_en: str = "ANKARA · SINCE 1998"
+    home_featured_title_tr: str = "Şefin İmza Lezzetleri"
+    home_featured_title_en: str = "Chef's Signature Plates"
+    home_featured_sub_tr: str = "Her gün özenle hazırlanan, geleneğin modern yorumları."
+    home_featured_sub_en: str = "Carefully crafted daily, tradition reimagined."
+    home_about_title_tr: str = "Bir Sofrada Bir Asır"
+    home_about_title_en: str = "A Century at the Table"
+    home_about_text_tr: str = "Köz ateşinden gelen sıcaklık, baharatların hikayesi ve ev yapımı pidenin kokusu... Riva Bulvar Aspava, Ankara'nın en köklü Aspava geleneğini Michelin titizliğiyle buluşturuyor."
+    home_about_text_en: str = "The warmth of charcoal, the story of spices and the aroma of house-baked pide… Riva Bulvar Aspava merges Ankara's deepest Aspava tradition with Michelin-grade precision."
+    home_reviews_title_tr: str = "Misafirlerimizden"
+    home_reviews_title_en: str = "From Our Guests"
+    home_contact_quick_tr: str = "Kısa Yoldan Ulaşın"
+    home_contact_quick_en: str = "Quick Contact"
+    home_contact_quick_sub_tr: str = "WhatsApp veya telefon ile anında rezervasyon ve bilgi."
+    home_contact_quick_sub_en: str = "Instant reservations and info via WhatsApp or phone."
+
+    # ----- Editable page content (About) -----
+    about_story_title_tr: str = "Hikayemiz"
+    about_story_title_en: str = "Our Story"
+    about_story_text_tr: str = "Riva Bulvar Aspava, Ankara'nın kalbinde, üç kuşaktır süregelen bir geleneğin modern adresidir. Her tabağımız, ustalarımızın elinden geçen taze malzemelerle, gerçek köz ateşinde pişer. Hızdan değil, sabırdan beslenen bir mutfak anlayışıyla; her misafirimizi evimizin sofrasında ağırlar gibi karşılıyoruz."
+    about_story_text_en: str = "Riva Bulvar Aspava is the modern home of a three-generation tradition in the heart of Ankara. Every plate is cooked over real charcoal, with fresh ingredients passing through our masters' hands. A cuisine driven by patience, not haste — every guest is welcomed as family at our table."
+    about_mission_title_tr: str = "Misyonumuz"
+    about_mission_title_en: str = "Our Mission"
+    about_mission_text_tr: str = "Geleneksel Türk mutfağının özünü koruyarak, modern bir restoran deneyimi sunmak. Her tabakta ustalık, her serviste samimiyet."
+    about_mission_text_en: str = "To preserve the essence of traditional Turkish cuisine while delivering a modern restaurant experience. Craft in every plate, sincerity in every service."
+    about_vision_title_tr: str = "Vizyonumuz"
+    about_vision_title_en: str = "Our Vision"
+    about_vision_text_tr: str = "Ankara'nın gastronomi kültürünü dünya ölçeğine taşımak ve Türk mutfağının zarafetini global lezzet hafızasına kazımak."
+    about_vision_text_en: str = "To carry Ankara's gastronomic culture to a global scale and engrave the elegance of Turkish cuisine into the world's flavor memory."
+    about_quality_title_tr: str = "Kalite ve Hijyen"
+    about_quality_title_en: str = "Quality & Hygiene"
+    about_quality_text_tr: str = "ISO standartlarında işleyen mutfak süreçleri, her gün denetlenen tedarik zinciri ve özenle seçilmiş yerli üreticilerle çalışıyoruz. Hijyen, tartışılmaz önceliğimizdir."
+    about_quality_text_en: str = "Kitchen processes operating at ISO standards, a supply chain audited daily, and partnerships with hand-picked local producers. Hygiene is our non-negotiable priority."
+
+    # ----- Page subtitles -----
+    menu_subtitle_tr: str = "Köz, tencere ve fırının üç ustası."
+    menu_subtitle_en: str = "Three masters: charcoal, pot and oven."
+    gallery_subtitle_tr: str = "Mekânımızdan ve mutfağımızdan kareler."
+    gallery_subtitle_en: str = "Frames from our venue and kitchen."
+    reservation_subtitle_tr: str = "Sizi ağırlamak için bir masa ayırın."
+    reservation_subtitle_en: str = "Reserve a table — we'd love to host you."
+    reviews_subtitle_tr: str = "Sofranızdan, kalbinizden."
+    reviews_subtitle_en: str = "From your table to your heart."
+    contact_subtitle_tr: str = "Sizi duymak için buradayız."
+    contact_subtitle_en: str = "We are here to listen."
+
+    # ----- Footer -----
+    footer_tagline_tr: str = "Ankara'nın kalbinde, geleneksel Aspava lezzetlerini premium bir deneyimle sunan butik restoran."
+    footer_tagline_en: str = "A boutique restaurant in the heart of Ankara, serving traditional Aspava flavors in a premium experience."
+
 
 class SettingsUpdate(BaseModel):
     phone: Optional[str] = None
@@ -214,6 +266,50 @@ class SettingsUpdate(BaseModel):
     hero_title_en: Optional[str] = None
     hero_subtitle_tr: Optional[str] = None
     hero_subtitle_en: Optional[str] = None
+    home_hero_badge_tr: Optional[str] = None
+    home_hero_badge_en: Optional[str] = None
+    home_featured_title_tr: Optional[str] = None
+    home_featured_title_en: Optional[str] = None
+    home_featured_sub_tr: Optional[str] = None
+    home_featured_sub_en: Optional[str] = None
+    home_about_title_tr: Optional[str] = None
+    home_about_title_en: Optional[str] = None
+    home_about_text_tr: Optional[str] = None
+    home_about_text_en: Optional[str] = None
+    home_reviews_title_tr: Optional[str] = None
+    home_reviews_title_en: Optional[str] = None
+    home_contact_quick_tr: Optional[str] = None
+    home_contact_quick_en: Optional[str] = None
+    home_contact_quick_sub_tr: Optional[str] = None
+    home_contact_quick_sub_en: Optional[str] = None
+    about_story_title_tr: Optional[str] = None
+    about_story_title_en: Optional[str] = None
+    about_story_text_tr: Optional[str] = None
+    about_story_text_en: Optional[str] = None
+    about_mission_title_tr: Optional[str] = None
+    about_mission_title_en: Optional[str] = None
+    about_mission_text_tr: Optional[str] = None
+    about_mission_text_en: Optional[str] = None
+    about_vision_title_tr: Optional[str] = None
+    about_vision_title_en: Optional[str] = None
+    about_vision_text_tr: Optional[str] = None
+    about_vision_text_en: Optional[str] = None
+    about_quality_title_tr: Optional[str] = None
+    about_quality_title_en: Optional[str] = None
+    about_quality_text_tr: Optional[str] = None
+    about_quality_text_en: Optional[str] = None
+    menu_subtitle_tr: Optional[str] = None
+    menu_subtitle_en: Optional[str] = None
+    gallery_subtitle_tr: Optional[str] = None
+    gallery_subtitle_en: Optional[str] = None
+    reservation_subtitle_tr: Optional[str] = None
+    reservation_subtitle_en: Optional[str] = None
+    reviews_subtitle_tr: Optional[str] = None
+    reviews_subtitle_en: Optional[str] = None
+    contact_subtitle_tr: Optional[str] = None
+    contact_subtitle_en: Optional[str] = None
+    footer_tagline_tr: Optional[str] = None
+    footer_tagline_en: Optional[str] = None
 
 
 class Slider(BaseModel):
@@ -244,11 +340,12 @@ async def root() -> dict[str, str]:
 @api_router.get("/settings")
 async def get_settings() -> dict[str, Any]:
     doc = await db.settings.find_one({"id": "main"}, {"_id": 0})
+    defaults = Settings().model_dump()
     if not doc:
-        s = Settings()
-        await db.settings.insert_one(s.model_dump())
-        return s.model_dump()
-    return doc
+        await db.settings.insert_one({**defaults})
+        return defaults
+    # Merge defaults with stored values so newly added fields appear without migration
+    return {**defaults, **doc}
 
 
 @api_router.put("/settings")
@@ -256,7 +353,8 @@ async def update_settings(update: SettingsUpdate, admin: dict = Depends(require_
     payload = {k: v for k, v in update.model_dump().items() if v is not None}
     await db.settings.update_one({"id": "main"}, {"$set": payload}, upsert=True)
     doc = await db.settings.find_one({"id": "main"}, {"_id": 0})
-    return doc
+    defaults = Settings().model_dump()
+    return {**defaults, **doc}
 
 
 # Menu

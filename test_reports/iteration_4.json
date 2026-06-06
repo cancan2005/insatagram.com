@@ -1,0 +1,57 @@
+{
+  "summary": "Iteration 4 PASS — verified the new 'all-text-editable from admin panel' feature end-to-end. Backend: pytest 35/35 (33 prior + 2 new tests covering 45+ new content keys and PUT persistence with default-merge). Frontend: admin Settings tab renders 11 collapsible groups with all expected titles; editing s-home_about_text_tr and s-about_mission_text_tr persists and shows live on / and /hakkimizda. TR/EN toggle and all 7 public pages still render with correct testids.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/menu, /api/gallery, /api/reservations, /api/reviews, /api/sliders", "issue": "Returns 200 instead of 201 Created (REST convention) — carried over from prior iterations, non-blocking."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verification_evidence": {
+    "settings_new_keys": "GET /api/settings returns >=60 fields including all 22 listed new content keys (home_hero_badge_*, home_featured_title_*, home_featured_sub_*, home_about_*, home_reviews_title_*, home_contact_quick_*, home_contact_quick_sub_*, about_story_*, about_mission_*, about_vision_*, about_quality_*, menu_subtitle_*, gallery_subtitle_*, reservation_subtitle_*, reviews_subtitle_*, contact_subtitle_*, footer_tagline_*). Verified by test_settings_includes_new_content_fields.",
+    "settings_put_persistence": "PUT /api/settings with {home_about_text_tr: '...'} returned 200 with updated value and home_about_title_tr still present (default merge intact). GET re-fetch confirmed persistence. Verified by test_update_new_content_field_persists.",
+    "admin_ui_groups": "11 [data-testid='settings-group-{0..10}'] elements present; sticky [data-testid='s-save'] visible; group titles 'İletişim Bilgileri', 'Hero', 'Ana Sayfa — Hakkımızda Özeti', 'Hakkımızda Sayfası — Hikayemiz', 'Alt Bilgi (Footer)' all rendered.",
+    "edit_to_render_home": "Set s-home_about_text_tr to 'TEST EDIT — Ankara…' via admin, [data-testid='s-saved-msg'] appeared, then GET / showed the exact custom text in the Home about section.",
+    "edit_to_render_about": "Set s-about_mission_text_tr to 'TEST MISSION — …' via admin, saved, then /hakkimizda rendered the exact custom mission text.",
+    "restore": "Both original values restored via admin and re-saved (s-saved-msg appeared again).",
+    "lang_toggle_regression": "TR h1='Ateşin ve Geleneğin Buluştuğu Sofra' → EN h1='Where Fire Meets Tradition' (changed=True).",
+    "public_pages_smoke": {
+      "/": "hero-badge=1, featured-*=5",
+      "/hakkimizda": "about-card-0/1/2 all present, body_len=1238",
+      "/menu": "menu-cat-*=7, body_len=1688",
+      "/galeri": "gallery-item-*=7",
+      "/rezervasyon": "reservation-form=1",
+      "/yorumlar": "rendered (body_len=906)",
+      "/iletisim": "google-map=1"
+    }
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "OPTIONAL/LOW: Switch POST creation endpoints to 201 Created for REST convention (legacy, not blocking).",
+    "OPTIONAL/LOW: Consider keeping the first details group open by default in SettingsTab so the very first field is reachable without expansion (currently all start collapsed); UX-only.",
+    "OPTIONAL/LOW: Add server-side length caps (e.g., 5000 chars) on long content fields like home_about_text_* / about_*_text_* to prevent runaway payloads from the admin panel."
+  ],
+  "critical_code_review_comments": [
+    "Settings model now has 60+ fields; consider splitting into a nested schema (contact, hero, home, about, subtitles, footer, seo) in a future iteration for maintainability. Functionally fine today.",
+    "SettingsTab's grouped <details> design is a good UX improvement and all groups carry data-testid='settings-group-{i}' which makes the panel testable.",
+    "PUT /api/settings correctly merges defaults — confirmed: updating one field preserves all others and unedited defaults remain in the response.",
+    "Frontend public pages now read directly from settings.* (with i18n suffix _tr/_en). No console errors observed on any public page during the run."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py (added 2 tests: test_settings_includes_new_content_fields, test_update_new_content_field_persists)"
+  ],
+  "success_rate": {"backend": "100% (35/35)", "frontend": "100% (admin settings edit→render flow + lang toggle + 7-page smoke all green)"},
+  "test_credentials": "admin@rivabulvaraspava.com / Admin123! — verified working",
+  "seed_data_creation": "None persisted. Admin edits were applied then restored to originals; backend pytest creates+deletes its own TEST_-prefixed rows.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Settings model now exposes 60+ keys with i18n suffixes; new ones are listed in verification_evidence.settings_new_keys. Admin SettingsTab uses 11 <details> collapsible groups (testids settings-group-0..10) and sticky s-save with s-saved-msg confirmation. To edit fields inside the closed details in Playwright, set d.open=true on all <details> via page.evaluate before fill (visibility otherwise fails). To edit a textarea reliably with React state, prefer the native setter + dispatch input/change event pattern (see iteration_4 script). Backend regression file /app/backend/tests/backend_test.py now has 35 tests — keep running it as the source of truth.",
+  "rca of the issue": "N/A — feature addition verified successfully; no bugs found."
+}

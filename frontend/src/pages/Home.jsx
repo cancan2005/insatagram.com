@@ -19,6 +19,8 @@ const Home = () => {
 
   const wa = settings?.whatsapp?.replace(/[^0-9]/g, "");
 
+  const sg = (key) => (settings ? settings[`${key}_${lang}`] || "" : "");
+
   return (
     <div data-testid="home-page">
       {/* HERO */}
@@ -38,7 +40,7 @@ const Home = () => {
             className="text-[10px] md:text-xs tracking-[0.4em] uppercase mb-6 fade-up"
             style={{ color: "var(--rb-gold)", animationDelay: "0.1s" }}
           >
-            {t("home.heroBadge")}
+            {sg("home_hero_badge")}
           </p>
           <h1
             className="font-display text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-[1.05] max-w-4xl mb-8 fade-up"
@@ -100,11 +102,11 @@ const Home = () => {
                 {lang === "tr" ? "İmza" : "Signature"}
               </p>
               <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl max-w-2xl" style={{ color: "var(--rb-cream)" }}>
-                {t("home.featuredTitle")}
+                {sg("home_featured_title")}
               </h2>
             </div>
             <p className="text-[var(--rb-muted)] max-w-md text-sm md:text-base">
-              {t("home.featuredSub")}
+              {sg("home_featured_sub")}
             </p>
           </div>
 
@@ -157,11 +159,11 @@ const Home = () => {
               {lang === "tr" ? "Hakkımızda" : "About"}
             </p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl mb-8 leading-tight" style={{ color: "var(--rb-cream)" }}>
-              {t("home.aboutTitle")}
+              {sg("home_about_title")}
             </h2>
             <div className="gold-divider mb-8" />
-            <p className="text-base md:text-lg text-[var(--rb-cream)]/80 leading-relaxed mb-8 max-w-xl">
-              {t("home.aboutText")}
+            <p className="text-base md:text-lg text-[var(--rb-cream)]/80 leading-relaxed mb-8 max-w-xl whitespace-pre-line">
+              {sg("home_about_text")}
             </p>
             <Link to="/hakkimizda" data-testid="home-about-link" className="btn-outline-gold px-6 py-3 text-xs uppercase tracking-[0.25em] inline-flex items-center gap-2">
               {lang === "tr" ? "Hikayemiz" : "Our Story"} <ChevronRight size={14} />
@@ -184,7 +186,7 @@ const Home = () => {
               {lang === "tr" ? "Sözleri" : "Words"}
             </p>
             <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl" style={{ color: "var(--rb-cream)" }}>
-              {t("home.reviewsTitle")}
+              {sg("home_reviews_title")}
             </h2>
             <div className="gold-divider mx-auto mt-6" />
           </div>
@@ -197,7 +199,7 @@ const Home = () => {
                   ))}
                 </div>
                 <p className="text-[var(--rb-cream)]/85 leading-relaxed mb-5 italic font-display text-lg">
-                  "{r.comment}"
+                  &ldquo;{r.comment}&rdquo;
                 </p>
                 <p className="text-xs uppercase tracking-widest" style={{ color: "var(--rb-gold)" }}>— {r.name}</p>
               </article>
@@ -210,9 +212,9 @@ const Home = () => {
       <section className="section-pad relative grain" style={{ background: "var(--rb-green-deep)" }}>
         <div className="container-rb text-center">
           <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl mb-4" style={{ color: "var(--rb-cream)" }}>
-            {t("home.contactQuick")}
+            {sg("home_contact_quick")}
           </h2>
-          <p className="text-[var(--rb-cream)]/70 max-w-xl mx-auto mb-10">{t("home.contactQuickSub")}</p>
+          <p className="text-[var(--rb-cream)]/70 max-w-xl mx-auto mb-10">{sg("home_contact_quick_sub")}</p>
           <div className="flex flex-wrap gap-4 justify-center">
             <a
               href={`https://wa.me/${wa}`}

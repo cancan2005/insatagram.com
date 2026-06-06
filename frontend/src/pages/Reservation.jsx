@@ -6,7 +6,7 @@ import { useApp } from "@/contexts/AppContext";
 const HERO_IMG = "https://images.pexels.com/photos/16046683/pexels-photo-16046683.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400";
 
 const Reservation = () => {
-  const { t, lang } = useApp();
+  const { t, lang, settings } = useApp();
   const today = new Date().toISOString().slice(0, 10);
   const [form, setForm] = useState({
     full_name: "",
@@ -46,7 +46,7 @@ const Reservation = () => {
         <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl mb-4" style={{ color: "var(--rb-cream)" }}>
           {t("reservation.title")}
         </h1>
-        <p className="text-[var(--rb-muted)] max-w-xl">{t("reservation.subtitle")}</p>
+        <p className="text-[var(--rb-muted)] max-w-xl">{settings ? settings[`reservation_subtitle_${lang}`] : t("reservation.subtitle")}</p>
         <div className="gold-divider mt-6" />
       </section>
 

@@ -4,7 +4,7 @@ import api from "@/lib/api";
 import { useApp } from "@/contexts/AppContext";
 
 const Gallery = () => {
-  const { t, lang } = useApp();
+  const { t, lang, settings } = useApp();
   const [images, setImages] = useState([]);
   const [active, setActive] = useState(null);
   const [filter, setFilter] = useState("all");
@@ -14,6 +14,7 @@ const Gallery = () => {
   }, []);
 
   const filtered = filter === "all" ? images : images.filter((i) => i.category === filter);
+  const subtitle = settings ? settings[`gallery_subtitle_${lang}`] : t("gallery.subtitle");
 
   return (
     <div data-testid="gallery-page" className="pt-32">
@@ -24,7 +25,7 @@ const Gallery = () => {
         <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl mb-4" style={{ color: "var(--rb-cream)" }}>
           {t("gallery.title")}
         </h1>
-        <p className="text-[var(--rb-muted)] max-w-xl">{t("gallery.subtitle")}</p>
+        <p className="text-[var(--rb-muted)] max-w-xl">{subtitle}</p>
         <div className="gold-divider mt-6" />
       </section>
 

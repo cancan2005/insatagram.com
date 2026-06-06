@@ -5,7 +5,7 @@ import { useApp } from "@/contexts/AppContext";
 const CATS = ["all", "aspava", "kebap", "izgara", "corba", "tatli", "icecek"];
 
 const Menu = () => {
-  const { t, lang } = useApp();
+  const { t, lang, settings } = useApp();
   const [items, setItems] = useState([]);
   const [cat, setCat] = useState("all");
 
@@ -18,6 +18,8 @@ const Menu = () => {
     [items, cat]
   );
 
+  const subtitle = settings ? settings[`menu_subtitle_${lang}`] : t("menu.subtitle");
+
   return (
     <div data-testid="menu-page" className="pt-32">
       <section className="container-rb px-6 md:px-12 pb-10">
@@ -27,7 +29,7 @@ const Menu = () => {
         <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl mb-4" style={{ color: "var(--rb-cream)" }}>
           {t("menu.title")}
         </h1>
-        <p className="text-[var(--rb-muted)] max-w-xl">{t("menu.subtitle")}</p>
+        <p className="text-[var(--rb-muted)] max-w-xl">{subtitle}</p>
         <div className="gold-divider mt-6" />
       </section>
 

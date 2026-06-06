@@ -125,6 +125,70 @@ class TestSettings:
         assert r2.status_code == 200
         assert r2.json()["phone"] == new_phone
 
+    def test_settings_includes_new_content_fields(
+        self, client: requests.Session
+    ) -> None:
+        """GET /api/settings should expose 45+ new editable content fields."""
+        r = client.get(f"{API}/settings")
+        assert r.status_code == 200
+        d = r.json()
+        required = [
+            "home_hero_badge_tr", "home_hero_badge_en",
+            "home_featured_title_tr", "home_featured_title_en",
+            "home_featured_sub_tr", "home_featured_sub_en",
+            "home_about_title_tr", "home_about_title_en",
+            "home_about_text_tr", "home_about_text_en",
+            "home_reviews_title_tr", "home_reviews_title_en",
+            "home_contact_quick_tr", "home_contact_quick_en",
+            "home_contact_quick_sub_tr", "home_contact_quick_sub_en",
+            "about_story_title_tr", "about_story_title_en",
+            "about_story_text_tr", "about_story_text_en",
+            "about_mission_title_tr", "about_mission_title_en",
+            "about_mission_text_tr", "about_mission_text_en",
+            "about_vision_title_tr", "about_vision_title_en",
+            "about_vision_text_tr", "about_vision_text_en",
+            "about_quality_title_tr", "about_quality_title_en",
+            "about_quality_text_tr", "about_quality_text_en",
+            "menu_subtitle_tr", "menu_subtitle_en",
+            "gallery_subtitle_tr", "gallery_subtitle_en",
+            "reservation_subtitle_tr", "reservation_subtitle_en",
+            "reviews_subtitle_tr", "reviews_subtitle_en",
+            "contact_subtitle_tr", "contact_subtitle_en",
+            "footer_tagline_tr", "footer_tagline_en",
+        ]
+        missing = [k for k in required if k not in d]
+        assert not missing, f"Missing new content keys: {missing}"
+        # Total keys should be >= 60
+        assert len(d) >= 60, f"Settings has only {len(d)} fields, expected >= 60"
+
+    def test_update_new_content_field_persists(
+        self, client: requests.Session, auth_headers: dict[str, str]
+    ) -> None:
+        """PUT /api/settings should accept new content field and persist it."""
+        # snapshot
+        original = client.get(f"{API}/settings").json().get("home_about_text_tr", "")
+        try:
+            test_value = "TEST_HOMEABOUT_" + os.urandom(4).hex()
+            r = client.put(
+                f"{API}/settings",
+                headers=auth_headers,
+                json={"home_about_text_tr": test_value},
+            )
+            assert r.status_code == 200
+            assert r.json()["home_about_text_tr"] == test_value
+            # Verify defaults still merged (other field unchanged)
+            assert r.json().get("home_about_title_tr"), "Default merge broken"
+            # Verify persistence via GET
+            r2 = client.get(f"{API}/settings").json()
+            assert r2["home_about_text_tr"] == test_value
+        finally:
+            # restore
+            client.put(
+                f"{API}/settings",
+                headers=auth_headers,
+                json={"home_about_text_tr": original},
+            )
+
 
 # ---------- Menu ----------
 class TestMenuPublic:

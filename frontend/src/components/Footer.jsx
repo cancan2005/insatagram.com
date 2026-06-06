@@ -19,9 +19,7 @@ const Footer = () => {
             Riva <span style={{ color: "var(--rb-gold)" }}>Bulvar</span>
           </h3>
           <p className="text-sm text-[var(--rb-muted)] leading-relaxed max-w-md">
-            {lang === "tr"
-              ? "Ankara'nın kalbinde, geleneksel Aspava lezzetlerini premium bir deneyimle sunan butik restoran."
-              : "A boutique restaurant in the heart of Ankara, serving traditional Aspava flavors in a premium experience."}
+            {settings[`footer_tagline_${lang}`] || ""}
           </p>
           <a
             href={settings.instagram}

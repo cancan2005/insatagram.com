@@ -260,38 +260,194 @@ const ReviewsTab = ({ items, reload }) => {
   );
 };
 
+const SETTINGS_GROUPS = [
+  {
+    title: "İletişim Bilgileri",
+    fields: [
+      { k: "phone", l: "Telefon" },
+      { k: "whatsapp", l: "WhatsApp (yalnızca rakam)" },
+      { k: "email", l: "E-posta" },
+      { k: "instagram", l: "Instagram URL" },
+    ],
+  },
+  {
+    title: "Adres & Çalışma Saatleri",
+    fields: [
+      { k: "address_tr", l: "Adres (TR)", textarea: true },
+      { k: "address_en", l: "Address (EN)", textarea: true },
+      { k: "hours_tr", l: "Çalışma Saatleri (TR)" },
+      { k: "hours_en", l: "Hours (EN)" },
+      { k: "google_maps_embed", l: "Google Maps Embed URL", wide: true },
+    ],
+  },
+  {
+    title: "Hero (Üst Bölüm)",
+    fields: [
+      { k: "home_hero_badge_tr", l: "Üst Etiket (TR)" },
+      { k: "home_hero_badge_en", l: "Top Badge (EN)" },
+      { k: "hero_title_tr", l: "Ana Başlık (TR)" },
+      { k: "hero_title_en", l: "Hero Title (EN)" },
+      { k: "hero_subtitle_tr", l: "Alt Başlık (TR)", textarea: true },
+      { k: "hero_subtitle_en", l: "Hero Subtitle (EN)", textarea: true },
+    ],
+  },
+  {
+    title: "Ana Sayfa — Öne Çıkanlar Bölümü",
+    fields: [
+      { k: "home_featured_title_tr", l: "Bölüm Başlığı (TR)" },
+      { k: "home_featured_title_en", l: "Section Title (EN)" },
+      { k: "home_featured_sub_tr", l: "Bölüm Alt Yazısı (TR)", textarea: true },
+      { k: "home_featured_sub_en", l: "Section Subtitle (EN)", textarea: true },
+    ],
+  },
+  {
+    title: "Ana Sayfa — Hakkımızda Özeti",
+    fields: [
+      { k: "home_about_title_tr", l: "Başlık (TR)" },
+      { k: "home_about_title_en", l: "Title (EN)" },
+      { k: "home_about_text_tr", l: "Metin (TR)", textarea: true, rows: 5 },
+      { k: "home_about_text_en", l: "Text (EN)", textarea: true, rows: 5 },
+    ],
+  },
+  {
+    title: "Ana Sayfa — Yorumlar & Hızlı İletişim",
+    fields: [
+      { k: "home_reviews_title_tr", l: "Yorumlar Başlığı (TR)" },
+      { k: "home_reviews_title_en", l: "Reviews Title (EN)" },
+      { k: "home_contact_quick_tr", l: "Hızlı İletişim Başlığı (TR)" },
+      { k: "home_contact_quick_en", l: "Quick Contact Title (EN)" },
+      { k: "home_contact_quick_sub_tr", l: "Açıklama (TR)", textarea: true },
+      { k: "home_contact_quick_sub_en", l: "Description (EN)", textarea: true },
+    ],
+  },
+  {
+    title: "Hakkımızda Sayfası — Hikayemiz",
+    fields: [
+      { k: "about_story_title_tr", l: "Başlık (TR)" },
+      { k: "about_story_title_en", l: "Title (EN)" },
+      { k: "about_story_text_tr", l: "Hikaye Metni (TR)", textarea: true, rows: 6 },
+      { k: "about_story_text_en", l: "Story Text (EN)", textarea: true, rows: 6 },
+    ],
+  },
+  {
+    title: "Hakkımızda Sayfası — Misyon / Vizyon / Kalite",
+    fields: [
+      { k: "about_mission_title_tr", l: "Misyon Başlık (TR)" },
+      { k: "about_mission_title_en", l: "Mission Title (EN)" },
+      { k: "about_mission_text_tr", l: "Misyon Metni (TR)", textarea: true, rows: 4 },
+      { k: "about_mission_text_en", l: "Mission Text (EN)", textarea: true, rows: 4 },
+      { k: "about_vision_title_tr", l: "Vizyon Başlık (TR)" },
+      { k: "about_vision_title_en", l: "Vision Title (EN)" },
+      { k: "about_vision_text_tr", l: "Vizyon Metni (TR)", textarea: true, rows: 4 },
+      { k: "about_vision_text_en", l: "Vision Text (EN)", textarea: true, rows: 4 },
+      { k: "about_quality_title_tr", l: "Kalite Başlık (TR)" },
+      { k: "about_quality_title_en", l: "Quality Title (EN)" },
+      { k: "about_quality_text_tr", l: "Kalite Metni (TR)", textarea: true, rows: 4 },
+      { k: "about_quality_text_en", l: "Quality Text (EN)", textarea: true, rows: 4 },
+    ],
+  },
+  {
+    title: "Diğer Sayfa Alt Başlıkları",
+    fields: [
+      { k: "menu_subtitle_tr", l: "Menü Alt Başlığı (TR)" },
+      { k: "menu_subtitle_en", l: "Menu Subtitle (EN)" },
+      { k: "gallery_subtitle_tr", l: "Galeri Alt Başlığı (TR)" },
+      { k: "gallery_subtitle_en", l: "Gallery Subtitle (EN)" },
+      { k: "reservation_subtitle_tr", l: "Rezervasyon Alt Başlığı (TR)" },
+      { k: "reservation_subtitle_en", l: "Reservation Subtitle (EN)" },
+      { k: "reviews_subtitle_tr", l: "Yorumlar Alt Başlığı (TR)" },
+      { k: "reviews_subtitle_en", l: "Reviews Subtitle (EN)" },
+      { k: "contact_subtitle_tr", l: "İletişim Alt Başlığı (TR)" },
+      { k: "contact_subtitle_en", l: "Contact Subtitle (EN)" },
+    ],
+  },
+  {
+    title: "Alt Bilgi (Footer)",
+    fields: [
+      { k: "footer_tagline_tr", l: "Açıklama (TR)", textarea: true, wide: true },
+      { k: "footer_tagline_en", l: "Tagline (EN)", textarea: true, wide: true },
+    ],
+  },
+  {
+    title: "SEO (Arama Motoru)",
+    fields: [
+      { k: "seo_title_tr", l: "SEO Title (TR)" },
+      { k: "seo_title_en", l: "SEO Title (EN)" },
+      { k: "seo_description_tr", l: "SEO Description (TR)", textarea: true, wide: true },
+      { k: "seo_description_en", l: "SEO Description (EN)", textarea: true, wide: true },
+    ],
+  },
+];
+
 const SettingsTab = ({ data, reload }) => {
   const [form, setForm] = useState(data);
   const [saved, setSaved] = useState(false);
-  const fields = [
-    { k: "phone", l: "Telefon" }, { k: "whatsapp", l: "WhatsApp (yalnızca rakam)" }, { k: "email", l: "E-posta" },
-    { k: "address_tr", l: "Adres (TR)" }, { k: "address_en", l: "Address (EN)" },
-    { k: "hours_tr", l: "Çalışma Saatleri (TR)" }, { k: "hours_en", l: "Hours (EN)" },
-    { k: "instagram", l: "Instagram URL" }, { k: "google_maps_embed", l: "Google Maps Embed URL", wide: true },
-    { k: "hero_title_tr", l: "Hero Başlık (TR)" }, { k: "hero_title_en", l: "Hero Title (EN)" },
-    { k: "hero_subtitle_tr", l: "Hero Alt Başlık (TR)" }, { k: "hero_subtitle_en", l: "Hero Subtitle (EN)" },
-    { k: "seo_title_tr", l: "SEO Title (TR)" }, { k: "seo_title_en", l: "SEO Title (EN)" },
-    { k: "seo_description_tr", l: "SEO Description (TR)", wide: true }, { k: "seo_description_en", l: "SEO Description (EN)", wide: true },
-  ];
+  const [error, setError] = useState("");
+  const [openGroup, setOpenGroup] = useState(0);
+
   const save = async (e) => {
     e.preventDefault();
-    await api.put("/settings", form);
-    setSaved(true);
-    setTimeout(() => setSaved(false), 2000);
-    reload();
+    setError("");
+    try {
+      await api.put("/settings", form);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
+      reload();
+    } catch (err) {
+      setError(fmtErr(err));
+    }
   };
+
   return (
-    <form onSubmit={save} data-testid="settings-tab" className="surface p-6 md:p-8 grid md:grid-cols-2 gap-4">
-      {fields.map((f) => (
-        <div key={f.k} className={f.wide ? "md:col-span-2" : ""}>
-          <label className="block text-xs uppercase tracking-widest mb-2 text-[var(--rb-gold)]">{f.l}</label>
-          <input data-testid={`s-${f.k}`} className="rb-input" value={form[f.k] || ""} onChange={(e) => setForm({ ...form, [f.k]: e.target.value })} />
+    <form onSubmit={save} data-testid="settings-tab" className="space-y-4">
+      <div className="surface p-4 md:p-5 flex items-center justify-between sticky top-24 z-10" style={{ background: "var(--rb-bg-soft)" }}>
+        <p className="text-xs uppercase tracking-widest text-[var(--rb-muted)]">
+          Tüm yazıları aşağıdaki bölümlerden düzenleyin
+        </p>
+        <div className="flex items-center gap-4">
+          {saved && <span data-testid="s-saved-msg" className="text-xs text-[var(--rb-gold)]">Kaydedildi ✓</span>}
+          {error && <span className="text-xs" style={{ color: "#e87b7b" }}>{error}</span>}
+          <button data-testid="s-save" type="submit" className="btn-gold px-6 py-2.5 text-xs uppercase tracking-widest">Tümünü Kaydet</button>
         </div>
-      ))}
-      <div className="md:col-span-2 flex items-center gap-4">
-        <button data-testid="s-save" type="submit" className="btn-gold px-8 py-3 text-xs uppercase tracking-widest">Kaydet</button>
-        {saved && <span className="text-xs text-[var(--rb-gold)]">Kaydedildi.</span>}
       </div>
+
+      {SETTINGS_GROUPS.map((g, gi) => (
+        <details
+          key={g.title}
+          open={openGroup === gi}
+          onToggle={(e) => { if (e.target.open) setOpenGroup(gi); }}
+          className="surface"
+          data-testid={`settings-group-${gi}`}
+        >
+          <summary className="cursor-pointer px-6 py-4 font-display text-xl flex items-center justify-between" style={{ color: "var(--rb-cream)" }}>
+            <span>{g.title}</span>
+            <span className="text-xs uppercase tracking-widest text-[var(--rb-gold)]">{g.fields.length} alan</span>
+          </summary>
+          <div className="px-6 pb-6 grid md:grid-cols-2 gap-4">
+            {g.fields.map((f) => (
+              <div key={f.k} className={f.wide ? "md:col-span-2" : ""}>
+                <label className="block text-xs uppercase tracking-widest mb-2 text-[var(--rb-gold)]">{f.l}</label>
+                {f.textarea ? (
+                  <textarea
+                    data-testid={`s-${f.k}`}
+                    rows={f.rows || 3}
+                    className="rb-input resize-y"
+                    value={form[f.k] || ""}
+                    onChange={(e) => setForm({ ...form, [f.k]: e.target.value })}
+                  />
+                ) : (
+                  <input
+                    data-testid={`s-${f.k}`}
+                    className="rb-input"
+                    value={form[f.k] || ""}
+                    onChange={(e) => setForm({ ...form, [f.k]: e.target.value })}
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </details>
+      ))}
     </form>
   );
 };

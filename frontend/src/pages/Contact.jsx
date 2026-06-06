@@ -16,7 +16,7 @@ const Contact = () => {
         <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl mb-4" style={{ color: "var(--rb-cream)" }}>
           {t("contact.title")}
         </h1>
-        <p className="text-[var(--rb-muted)] max-w-xl">{t("contact.subtitle")}</p>
+        <p className="text-[var(--rb-muted)] max-w-xl">{settings ? settings[`contact_subtitle_${lang}`] : t("contact.subtitle")}</p>
         <div className="gold-divider mt-6" />
       </section>
 

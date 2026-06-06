@@ -4,7 +4,7 @@ import api, { fmtErr } from "@/lib/api";
 import { useApp } from "@/contexts/AppContext";
 
 const Reviews = () => {
-  const { t, lang } = useApp();
+  const { t, lang, settings } = useApp();
   const [reviews, setReviews] = useState([]);
   const [form, setForm] = useState({ name: "", rating: 5, comment: "" });
   const [submitted, setSubmitted] = useState(false);
@@ -34,7 +34,7 @@ const Reviews = () => {
         <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl mb-4" style={{ color: "var(--rb-cream)" }}>
           {t("reviews.title")}
         </h1>
-        <p className="text-[var(--rb-muted)] max-w-xl">{t("reviews.subtitle")}</p>
+        <p className="text-[var(--rb-muted)] max-w-xl">{settings ? settings[`reviews_subtitle_${lang}`] : t("reviews.subtitle")}</p>
         <div className="gold-divider mt-6" />
       </section>
 
@@ -47,7 +47,7 @@ const Reviews = () => {
                   <Star key={i} size={14} fill="#c9a961" color="#c9a961" />
                 ))}
               </div>
-              <p className="font-display text-lg italic text-[var(--rb-cream)]/85 leading-relaxed mb-5">"{r.comment}"</p>
+              <p className="font-display text-lg italic text-[var(--rb-cream)]/85 leading-relaxed mb-5">&ldquo;{r.comment}&rdquo;</p>
               <p className="text-xs uppercase tracking-widest" style={{ color: "var(--rb-gold)" }}>— {r.name}</p>
             </article>
           ))}
